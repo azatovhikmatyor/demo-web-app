@@ -10,16 +10,9 @@
     <div class="card">
         <h1>Demo Web App</h1>
         <p>Click the button below to see it in action.</p>
-        <button id="clickButton">Clicked <span id="count">0</span> times</button>
+        <button id="clickButton">Clicked <span id="count" aria-live="polite">0</span> times</button>
     </div>
 
-    <script>
-        let count = 0;
-        const countEl = document.getElementById('count');
-        document.getElementById('clickButton').addEventListener('click', () => {
-            count += 1;
-            countEl.textContent = count;
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
