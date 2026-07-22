@@ -7,10 +7,26 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+
     <div class="card">
         <h1>Demo Web App</h1>
         <p>Click the button below to see it in action.</p>
-        <button id="clickButton">Clicked <span id="count" aria-live="polite">0</span> times</button>
+
+        <div class="counter-controls">
+            <button id="decrementButton" aria-label="Decrement count">-</button>
+            <button id="clickButton">Clicked <span id="count" aria-live="polite">0</span> times</button>
+            <button id="resetButton" aria-label="Reset count">Reset</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>To-Do List</h2>
+        <form id="todoForm" class="todo-form">
+            <input type="text" id="todoInput" placeholder="Add a new task..." aria-label="New task" required>
+            <button type="submit">Add</button>
+        </form>
+        <ul id="todoList" class="todo-list"></ul>
     </div>
 
     <script src="script.js"></script>

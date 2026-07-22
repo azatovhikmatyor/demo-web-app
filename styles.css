@@ -6,11 +6,41 @@ body {
     margin: 0;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: #1f2937;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: #e5e7eb;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dark .theme-toggle {
+    background: #374151;
 }
 
 .card {
@@ -20,6 +50,13 @@ body {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     text-align: center;
     max-width: 420px;
+    width: 100%;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+body.dark .card {
+    background: #1f2937;
+    color: #e5e7eb;
 }
 
 h1 {
@@ -27,9 +64,18 @@ h1 {
     font-size: 1.75rem;
 }
 
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
 p {
     margin: 0 0 1.5rem;
     color: #6b7280;
+}
+
+body.dark p {
+    color: #9ca3af;
 }
 
 button {
@@ -50,4 +96,107 @@ button:hover {
 #count {
     font-weight: 600;
     color: #6366f1;
+}
+
+body.dark #count {
+    color: #a5b4fc;
+}
+
+.counter-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+#decrementButton,
+#resetButton {
+    padding: 0.75rem 1rem;
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+#decrementButton:hover,
+#resetButton:hover {
+    background: #d1d5db;
+}
+
+body.dark #decrementButton,
+body.dark #resetButton {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+body.dark #decrementButton:hover,
+body.dark #resetButton:hover {
+    background: #4b5563;
+}
+
+.todo-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.todo-form input {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+body.dark .todo-form input {
+    background: #111827;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+body.dark .todo-item {
+    border-color: #374151;
+}
+
+.todo-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    cursor: pointer;
+}
+
+.todo-item.done span {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+.todo-delete {
+    background: transparent;
+    color: #ef4444;
+    padding: 0 0.4rem;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.todo-delete:hover {
+    background: transparent;
+    color: #b91c1c;
 }
